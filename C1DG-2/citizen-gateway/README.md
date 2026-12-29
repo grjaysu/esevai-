@@ -26,7 +26,7 @@ menu, headings, buttons, filters, profile form, scheme **titles, descriptions,
 categories, flags**, detail dialog (benefits/eligibility/documents/steps),
 document & guidance results, recommendations, chat scheme cards and the
 seat-booking tab. Scheme data is English in `data/*.json`, so it is translated
-from a built-in pre-translated Tamil dataset (`data/translations_seed.json`:
+from a built-in pre-translated Tamil dataset (`data/translations_seed_part*.json`:
 all 883 scheme names, summaries, descriptions, benefits, eligibility,
 documents and steps, plus procedures), so Tamil works **offline and
 instantly**. `/api/translate` (`translate.py`) serves the seed first and

@@ -115,7 +115,10 @@ def test_translate_all_data_text():
     translate._cache = None
     seeded = translate.translate_texts(['Aam Aadmi Bima Yojana'], 'ta')[0]
     import json as _json
-    _seed = _json.load(open('data/translations_seed.json', encoding='utf-8'))['ta']
+    import glob as _glob
+    _seed = {}
+    for _f in sorted(_glob.glob('data/translations_seed*.json')):
+        _seed.update(_json.load(open(_f, encoding='utf-8'))['ta'])
     _names = [x['service_name'] for x in _json.load(open('data/services.json', encoding='utf-8'))]
     assert all(n in _seed for n in _names), 'every scheme name must be pre-translated'
     assert seeded != 'Aam Aadmi Bima Yojana' and any('\u0b80' <= c <= '\u0bff' for c in seeded)

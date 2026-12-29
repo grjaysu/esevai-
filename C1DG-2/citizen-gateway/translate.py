@@ -47,13 +47,14 @@ def to_tanglish(text):
             out.append(ch); i += 1
     return ''.join(out)
 
-SEED_FILE = BASE / 'data' / 'translations_seed.json'
+# Seed is split into part files (each small enough for GitHub) and merged here.
+SEED_FILES = sorted((BASE / 'data').glob('translations_seed*.json'))
 def _load():
     global _cache
     if _cache is None:
         _cache = {}
-        # Built-in seed: first scheme page is Tamil even with no internet.
-        for f in (SEED_FILE, CACHE_FILE):
+        # Built-in seed: every scheme is Tamil even with no internet.
+        for f in (*SEED_FILES, CACHE_FILE):
             try:
                 for lang, entries in json.loads(f.read_text(encoding='utf-8')).items():
                     _cache.setdefault(lang, {}).update(entries)
