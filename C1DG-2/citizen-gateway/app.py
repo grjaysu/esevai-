@@ -62,7 +62,7 @@ def triage(sid, text, cat):
     return p
 
 @app.get('/api/status')
-def status(): return jsonify(ai=bool(os.environ.get('ANTHROPIC_API_KEY')), max_upload_mb=filecheck.MAX_MB, schemes=len(SERVICES), formats=['PDF', 'JPG', 'PNG', 'WEBP'], version=4, seat_booking=True, full_translation=True)
+def status(): return jsonify(ai=bool(os.environ.get('ANTHROPIC_API_KEY')), max_upload_mb=filecheck.MAX_MB, schemes=len(SERVICES), formats=['PDF', 'JPG', 'PNG', 'WEBP'], version=5, seat_booking=True, full_translation=True)
 
 @app.post('/api/understand')
 def understand():

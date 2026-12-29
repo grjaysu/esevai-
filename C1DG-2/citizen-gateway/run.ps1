@@ -45,5 +45,5 @@ if ($old) {
 
 Write-Host "Starting UPDATED site: http://127.0.0.1:5000  (Ctrl+C to stop)" -ForegroundColor Cyan
 Write-Host "In the browser, press Ctrl+Shift+R once to clear the old page." -ForegroundColor Cyan
-Start-Job { Start-Sleep -Seconds 4; Start-Process "http://127.0.0.1:5000/?v=4#schemes" } | Out-Null
+Start-Job { Start-Sleep -Seconds 4; Start-Process "http://127.0.0.1:5000/?v=5#schemes" } | Out-Null
 & "venv\Scripts\python.exe" app.py

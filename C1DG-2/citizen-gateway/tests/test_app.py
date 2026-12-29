@@ -122,10 +122,10 @@ def test_translate_all_data_text():
     _names = [x['service_name'] for x in _json.load(open('data/services.json', encoding='utf-8'))]
     assert all(n in _seed for n in _names), 'every scheme name must be pre-translated'
     assert seeded != 'Aam Aadmi Bima Yojana' and any('\u0b80' <= c <= '\u0bff' for c in seeded)
-    st = C.get('/api/status').get_json(); assert st['version'] == 4 and st['seat_booking'] and st['full_translation']
+    st = C.get('/api/status').get_json(); assert st['version'] == 5 and st['seat_booking'] and st['full_translation']
 
 def test_pages():
-    h = C.get('/').get_data(as_text=True); assert 'Talk to Your Citizen Assistant' in h and 'Allotted Seat Booking' in h and 'Updated version 4' in h and 'app.js' in h and '?v=4' in h and 'digilocker' not in h.lower()
+    h = C.get('/').get_data(as_text=True); assert 'Talk to Your Citizen Assistant' in h and 'Allotted Seat Booking' in h and 'Updated version 5' in h and 'app.js' in h and '?v=5' in h and 'digilocker' not in h.lower()
 if __name__ == '__main__':
     import traceback; fails = 0
     for n, f in list(globals().items()):

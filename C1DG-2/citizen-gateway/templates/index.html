@@ -5,7 +5,7 @@
 <title>Citizen-First Digital Gateway for Welfare</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&family=Source+Serif+4:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}?v=4">
+<link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}?v=5">
 </head>
 <body>
 <a class="skip" href="#main" data-i="skip">Skip to content</a>
@@ -53,13 +53,9 @@
       <textarea id="heardtext" rows="2" aria-label="Recognised text, you can edit it"></textarea>
       <div class="row"><button id="heardsend" class="primary" data-i="send">Send</button><button id="heardretry" class="ghost" data-i="retry">Speak again</button><button id="heardx" class="ghost" data-i="cancel">Cancel</button></div>
     </div>
-    <div class="speakbar" id="speakbar" hidden>
-      <button class="ghost" id="sp-play" data-i="play">▶ Play</button><button class="ghost" id="sp-pause" data-i="pause">⏸ Pause</button>
-      <button class="ghost" id="sp-stop" data-i="stop">■ Stop</button><button class="ghost" id="sp-replay" data-i="replay">↻ Replay</button>
-    </div>
     <div class="microw">
-      <button id="mic" class="mic" aria-pressed="false" aria-label="Start speaking"><span class="micicon" aria-hidden="true">🎙</span></button>
-      <p id="micstate" class="micstate" aria-live="polite" data-i="micidle">Tap the microphone and speak</p>
+      <button id="mic" class="mic" aria-pressed="false" aria-label="Press and hold to speak, release to stop"><span class="micicon" aria-hidden="true">🎙</span></button>
+      <p id="micstate" class="micstate" aria-live="polite" data-i="micidle">Press and hold the microphone, speak, then release</p>
     </div>
     <form id="chatform" class="composer" autocomplete="off">
       <label class="attach" title="Attach a PDF or photo"><span aria-hidden="true">📎</span><span class="sr" data-i="attach">Attach a document</span>
@@ -153,7 +149,7 @@
 </section>
 </main>
 
-<footer class="wrap foot"><p><b>Updated version 4 — புதுப்பிக்கப்பட்ட பதிப்பு 4 — Tamil full translation + Seat Booking</b></p><p data-i="foot">Independent guidance tool; not an official government website. Always confirm details on the official source. Data is a dated snapshot of the myScheme portal.</p></footer>
+<footer class="wrap foot"><p><b>Updated version 5 — புதுப்பிக்கப்பட்ட பதிப்பு 5 — Tamil full translation + Seat Booking</b></p><p data-i="foot">Independent guidance tool; not an official government website. Always confirm details on the official source. Data is a dated snapshot of the myScheme portal.</p></footer>
 <dialog id="dlg"><div id="dlgbody"></div><button class="primary" id="dlgx" data-i="close">Close</button></dialog>
-<script src="{{ url_for('static', filename='app.js') }}?v=4"></script>
+<script src="{{ url_for('static', filename='app.js') }}?v=5"></script>
 </body></html>

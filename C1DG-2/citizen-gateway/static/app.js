@@ -5,11 +5,11 @@ const sid = (() => { try { let s = sessionStorage.sid; if (!s) s = sessionStorag
 const SECTIONS = ['home', 'assistant', 'schemes', 'booking', 'documents', 'guidance', 'forme', 'about'];
 const I18N = {
  en: {brand: 'Citizen Gateway', tag: 'Welfare guidance', langlabel: 'Language', eyebrow: 'Government schemes, explained simply', h1: 'Speak. Understand. Apply with confidence.', lead: 'Ask in Tamil, English or Tanglish. Find schemes that may suit you, learn which documents to prepare and follow the steps on the official website.', cta: 'Talk to Your Citizen Assistant', hint: 'No sign-in. We never ask for Aadhaar numbers, OTPs or passwords.', t1: 'Explore schemes', t1d: 'Browse by category or search in everyday words.', t2: 'Document help', t2d: 'See what to prepare and check your file before uploading.', t3: 'Application steps', t3d: 'Simple numbered steps with official links.', t4: 'Schemes for me', t4d: 'Tell us a little; see possible matches.',
-  n_home: 'Home', n_assistant: 'Assistant', n_schemes: 'Schemes', n_documents: 'Documents', n_guidance: 'Apply', n_forme: 'For me', n_about: 'Help', convo: 'Voice conversation', autospeak: 'Read answers aloud', newchat: 'New conversation', send: 'Send', retry: 'Speak again', cancel: 'Cancel', play: '▶ Play', pause: '⏸ Pause', stop: '■ Stop', replay: '↻ Replay', micidle: 'Tap the microphone and speak', listening: 'Listening… speak now', thinking: 'Thinking…', speaking: 'Speaking…', ph: 'Type your question…', sph: 'e.g. scholarship for girls, farmer, vivasayi…', dph: 'e.g. income certificate, Aadhaar address update', gph: 'e.g. community certificate, scholarship, ration card', search: 'Search', remove: 'Remove', consent: 'I agree to send this file to an external AI service so it can be explained. It is not stored by this website.', check: 'Check a file before uploading', checkd: 'Checks type, size and whether the file opens. Nothing is stored. Each government portal has its own limits; confirm them on the portal.', limit: 'This website accepts PDF, JPG, PNG, WEBP up to', show: 'Show possible schemes', clear: 'Clear my details', close: 'Close', formed: 'Optional. Your answers stay in this browser only. Results are possible matches based on the little you share, not a decision on eligibility.', attach: 'Attach a document', heardlabel: 'Recognised text', details: 'View details', docs: 'Required documents', site: 'Official website'},
+  n_home: 'Home', n_assistant: 'Assistant', n_schemes: 'Schemes', n_documents: 'Documents', n_guidance: 'Apply', n_forme: 'For me', n_about: 'Help', convo: 'Voice conversation', autospeak: 'Read answers aloud', newchat: 'New conversation', send: 'Send', retry: 'Speak again', cancel: 'Cancel', play: '▶ Play', pause: '⏸ Pause', stop: '■ Stop', replay: '↻ Replay', micidle: 'Press and hold the microphone, speak, then release', listening: 'Listening… release to stop', thinking: 'Thinking…', speaking: 'Speaking…', ph: 'Type your question…', sph: 'e.g. scholarship for girls, farmer, vivasayi…', dph: 'e.g. income certificate, Aadhaar address update', gph: 'e.g. community certificate, scholarship, ration card', search: 'Search', remove: 'Remove', consent: 'I agree to send this file to an external AI service so it can be explained. It is not stored by this website.', check: 'Check a file before uploading', checkd: 'Checks type, size and whether the file opens. Nothing is stored. Each government portal has its own limits; confirm them on the portal.', limit: 'This website accepts PDF, JPG, PNG, WEBP up to', show: 'Show possible schemes', clear: 'Clear my details', close: 'Close', formed: 'Optional. Your answers stay in this browser only. Results are possible matches based on the little you share, not a decision on eligibility.', attach: 'Attach a document', heardlabel: 'Recognised text', details: 'View details', docs: 'Required documents', site: 'Official website'},
  ta: {brand: 'குடிமக்கள் நுழைவாயில்', tag: 'நலத்திட்ட வழிகாட்டி', langlabel: 'மொழி', eyebrow: 'அரசு திட்டங்கள், எளிய விளக்கத்துடன்', h1: 'பேசுங்கள். புரிந்துகொள்ளுங்கள். நம்பிக்கையுடன் விண்ணப்பியுங்கள்.', lead: 'தமிழ், ஆங்கிலம் அல்லது டாங்கிலிஷில் கேளுங்கள். உங்களுக்குப் பொருந்தக்கூடிய திட்டங்கள், தேவையான ஆவணங்கள், அதிகாரப்பூர்வ தளத்தில் செய்ய வேண்டிய படிகளை அறியுங்கள்.', cta: 'உங்கள் குடிமக்கள் உதவியாளருடன் பேசுங்கள்', hint: 'உள்நுழைவு தேவையில்லை. ஆதார் எண், OTP, கடவுச்சொல் கேட்க மாட்டோம்.', t1: 'திட்டங்களைப் பாருங்கள்', t1d: 'வகை வாரியாகப் பாருங்கள் அல்லது எளிய சொற்களில் தேடுங்கள்.', t2: 'ஆவண உதவி', t2d: 'என்ன தயாரிக்க வேண்டும் என்று பாருங்கள்; பதிவேற்றும் முன் கோப்பைச் சரிபாருங்கள்.', t3: 'விண்ணப்பப் படிகள்', t3d: 'அதிகாரப்பூர்வ இணைப்புகளுடன் எளிய படிகள்.', t4: 'எனக்கான திட்டங்கள்', t4d: 'சிறிது தகவல் தாருங்கள்; சாத்தியமான திட்டங்களைப் பாருங்கள்.',
-  n_home: 'முகப்பு', n_assistant: 'உதவியாளர்', n_schemes: 'திட்டங்கள்', n_documents: 'ஆவணங்கள்', n_guidance: 'விண்ணப்பம்', n_forme: 'எனக்காக', n_about: 'உதவி', convo: 'குரல் உரையாடல்', autospeak: 'பதிலைச் சத்தமாகப் படி', newchat: 'புதிய உரையாடல்', send: 'அனுப்பு', retry: 'மீண்டும் பேசு', cancel: 'ரத்து', play: '▶ இயக்கு', pause: '⏸ இடைநிறுத்து', stop: '■ நிறுத்து', replay: '↻ மீண்டும்', micidle: 'மைக்கை அழுத்திப் பேசுங்கள்', listening: 'கேட்கிறேன்… பேசுங்கள்', thinking: 'யோசிக்கிறேன்…', speaking: 'பேசுகிறேன்…', ph: 'உங்கள் கேள்வியை எழுதுங்கள்…', search: 'தேடு', remove: 'நீக்கு', close: 'மூடு', show: 'சாத்தியமான திட்டங்களைக் காட்டு', clear: 'என் விவரங்களை அழி', details: 'விவரங்கள்', docs: 'தேவையான ஆவணங்கள்', site: 'அதிகாரப்பூர்வ தளம்', check: 'பதிவேற்றும் முன் கோப்பைச் சரிபார்க்கவும்', consent: 'விளக்கம் பெற இந்தக் கோப்பை வெளி AI சேவைக்கு அனுப்ப ஒப்புக்கொள்கிறேன். இந்த இணையதளம் அதைச் சேமிக்காது.'},
+  n_home: 'முகப்பு', n_assistant: 'உதவியாளர்', n_schemes: 'திட்டங்கள்', n_documents: 'ஆவணங்கள்', n_guidance: 'விண்ணப்பம்', n_forme: 'எனக்காக', n_about: 'உதவி', convo: 'குரல் உரையாடல்', autospeak: 'பதிலைச் சத்தமாகப் படி', newchat: 'புதிய உரையாடல்', send: 'அனுப்பு', retry: 'மீண்டும் பேசு', cancel: 'ரத்து', play: '▶ இயக்கு', pause: '⏸ இடைநிறுத்து', stop: '■ நிறுத்து', replay: '↻ மீண்டும்', micidle: 'மைக்கை அழுத்திப் பிடித்துப் பேசுங்கள், முடிந்ததும் விடுங்கள்', listening: 'கேட்கிறேன்… நிறுத்த விடுங்கள்', thinking: 'யோசிக்கிறேன்…', speaking: 'பேசுகிறேன்…', ph: 'உங்கள் கேள்வியை எழுதுங்கள்…', search: 'தேடு', remove: 'நீக்கு', close: 'மூடு', show: 'சாத்தியமான திட்டங்களைக் காட்டு', clear: 'என் விவரங்களை அழி', details: 'விவரங்கள்', docs: 'தேவையான ஆவணங்கள்', site: 'அதிகாரப்பூர்வ தளம்', check: 'பதிவேற்றும் முன் கோப்பைச் சரிபார்க்கவும்', consent: 'விளக்கம் பெற இந்தக் கோப்பை வெளி AI சேவைக்கு அனுப்ப ஒப்புக்கொள்கிறேன். இந்த இணையதளம் அதைச் சேமிக்காது.'},
  tanglish: {brand: 'Citizen Gateway', tag: 'Welfare guidance', langlabel: 'Language', eyebrow: 'Arasu thittangal, easy-a purira madhiri', h1: 'Pesunga. Purinjukkunga. Nambikkaiyoda apply pannunga.', lead: 'Tamil, English illa Tanglish-la kelunga. Ungalukku porundhum schemes, thevaiyana documents, official website-la seiya vendiya steps therinjukkunga.', cta: 'Citizen Assistant kitta pesunga', hint: 'Sign-in venam. Aadhaar number, OTP, password kekka maatom.', t1: 'Schemes paarunga', t1d: 'Category-wise paarunga illa simple words-la search pannunga.', t2: 'Document help', t2d: 'Enna ready pannanum-nu paarunga; upload-ku munnadi file check pannunga.', t3: 'Apply steps', t3d: 'Official link-oda simple steps.', t4: 'Enakku schemes', t4d: 'Konjam sollunga; possible matches paarunga.',
-  n_home: 'Home', n_assistant: 'Assistant', n_schemes: 'Schemes', n_documents: 'Documents', n_guidance: 'Apply', n_forme: 'Enakku', n_about: 'Help', convo: 'Voice conversation', autospeak: 'Pathilai padi', newchat: 'Pudhu conversation', send: 'Send', retry: 'Marubadi pesu', cancel: 'Cancel', micidle: 'Mic-a thotti pesunga', listening: 'Kekkuren… pesunga', thinking: 'Yosikkuren…', speaking: 'Pesuren…', ph: 'Ungal kelvi-a type pannunga…', search: 'Search', details: 'Details', docs: 'Documents', site: 'Official website'}};
+  n_home: 'Home', n_assistant: 'Assistant', n_schemes: 'Schemes', n_documents: 'Documents', n_guidance: 'Apply', n_forme: 'Enakku', n_about: 'Help', convo: 'Voice conversation', autospeak: 'Pathilai padi', newchat: 'Pudhu conversation', send: 'Send', retry: 'Marubadi pesu', cancel: 'Cancel', micidle: 'Mic-a press panni pudichu pesunga, mudinjadhum vidunga', listening: 'Kekkuren… nirutha vidunga', thinking: 'Yosikkuren…', speaking: 'Pesuren…', ph: 'Ungal kelvi-a type pannunga…', search: 'Search', details: 'Details', docs: 'Documents', site: 'Official website'}};
 
 /* Extra UI strings: every visible label follows the selected language */
 Object.assign(I18N.en, {t5:'Book a seat', t5d:'Book your allotted seat at a service centre. No long queue.', n_booking:'Seat Booking',
@@ -85,7 +85,7 @@ Object.assign(I18N.tanglish, {t5:'Seat book pannunga', t5d:'Service centre-la un
 
 Object.assign(I18N.en,{skip:'Skip to content',voicenosupport:'Voice input is not supported in this browser (try Chrome or Edge). You can still type your question below.',
  voicesecure:'Voice input needs a secure (https) page.', micblocked:'Microphone permission was blocked. Allow it in the browser address bar, or type instead.',
- speechblocked:'Speech service is blocked in this browser. Type instead.', nospeech:'I did not hear anything. Tap the microphone and try again.',
+ speechblocked:'Speech service is blocked in this browser. Type instead.', nospeech:'I did not hear anything. Press and hold the microphone and try again.',
  langnotsupport:'This browser cannot recognise the selected language. Try English or type.', nomic:'No microphone found.',
  speechnet:'Speech recognition needs an internet connection.', voicefail:'Voice input failed. You can type instead.',
  micfail:'Could not start the microphone.', ttsnosupport:'Reading aloud is not supported in this browser. The written answer is shown.',
@@ -245,13 +245,13 @@ async function send(text, file = state.file) {
     r.reply = await maybeTranslate(r.reply);
     addMsg('bot', r.reply, {notice: r.notice, cards: r.cards}); state.ctx = r.context || state.ctx; state.lastText = r.reply; state.lastLang = r.lang;
     state.hist.push({role: 'user', content: text || '[file]'}, {role: 'assistant', content: r.reply}); state.hist = state.hist.slice(-12);
-    if (file && !r.needs_consent) clearFile(); $('speakbar').hidden = false;
+    if (file && !r.needs_consent) clearFile();
     if (state.auto || state.convo) speak(r.reply, r.lang);
   } catch (e) { wait.remove(); addMsg('bot', e.message, {err: true}); if (e.data && e.data.error && file) clearFile(); }
   busy = false; setMic('idle');
 }
 $('chatform').onsubmit = e => { e.preventDefault(); send($('msg').value); };
-$('newchat').onclick = () => { state.hist = []; state.ctx = null; stopSpeak(); clearFile(); welcome(); $('speakbar').hidden = true; };
+$('newchat').onclick = () => { state.hist = []; state.ctx = null; stopSpeak(); clearFile(); welcome(); };
 $('lang').onchange = e => { state.lang = e.target.value; applyLang(); welcome(); setMic('idle'); try { localStorage.lang = state.lang } catch {} };
 $('autospeak').onchange = e => state.auto = e.target.checked; $('convo').onchange = e => { state.convo = e.target.checked; if (state.convo) { state.auto = true; $('autospeak').checked = true; } };
 $('chatfile').onchange = e => { const f = e.target.files[0]; if (!f) return; const max = state.status.max_upload_mb || 5;
@@ -267,19 +267,31 @@ function setMic(s) { const mic = $('mic'); mic.setAttribute('aria-pressed', s ==
 function hideHeard() { clearTimeout(autoTimer); $('heard').hidden = true; }
 function showHeard(txt) { $('heardtext').value = txt; $('heard').hidden = false; clearTimeout(autoTimer);
   if (state.convo && txt.trim()) { autoTimer = setTimeout(() => send($('heardtext').value), 2500); } }
-$('heardtext').oninput = () => clearTimeout(autoTimer); $('heardsend').onclick = () => send($('heardtext').value); $('heardx').onclick = hideHeard; $('heardretry').onclick = () => { hideHeard(); startListen(); };
+$('heardtext').oninput = () => clearTimeout(autoTimer); $('heardsend').onclick = () => send($('heardtext').value); $('heardx').onclick = hideHeard; $('heardretry').addEventListener('pointerdown', hideHeard);
 function startListen() {
   const vn = $('voicenote');
   if (!SR) { note(vn, t('voicenosupport')); $('msg').focus(); return; }
   if (!window.isSecureContext && !['localhost', '127.0.0.1'].includes(location.hostname)) { note(vn, t('voicesecure')); return; }
-  stopSpeak(); note(vn, ''); rec = new SR(); rec.lang = RLANG[state.lang] || 'en-IN'; rec.interimResults = true; rec.continuous = false; let final = '';
+  stopSpeak(); note(vn, ''); rec = new SR(); rec.lang = RLANG[state.lang] || 'en-IN'; rec.interimResults = true; rec.continuous = true;  // keep listening while the button is held let final = '';
   rec.onstart = () => { listening = true; setMic('listening'); };
   rec.onresult = ev => { let tmp = ''; final = ''; for (const r of ev.results) (r.isFinal ? (final += r[0].transcript) : (tmp += r[0].transcript)); showHeard(final || tmp); clearTimeout(autoTimer); };
   rec.onerror = ev => { const m = {'not-allowed': t('micblocked'), 'service-not-allowed': t('speechblocked'), 'no-speech': t('nospeech'), 'language-not-supported': t('langnotsupport'), 'audio-capture': t('nomic'), 'network': t('speechnet')}; note(vn, m[ev.error] || t('voicefail')); };
   rec.onend = () => { listening = false; setMic('idle'); if (final.trim()) showHeard(final); };
   try { rec.start(); } catch { note(vn, t('micfail')); }
 }
-$('mic').onclick = () => listening ? rec.stop() : startListen();
+/* Push-to-talk: press and hold to record, release to stop. No play/pause. */
+let micHeld = false;
+function micPress(e) { if (e) e.preventDefault(); if (micHeld || listening) return; micHeld = true; startListen(); }
+function micRelease() { if (!micHeld) return; micHeld = false; if (rec && listening) try { rec.stop(); } catch {} }
+for (const id of ['mic', 'heardretry']) {
+  const b = $(id); if (!b) continue;
+  b.addEventListener('pointerdown', micPress);
+  for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(ev, micRelease);
+  b.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) micPress(e); });
+  b.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') micRelease(); });
+  b.addEventListener('contextmenu', e => e.preventDefault());
+}
+window.addEventListener('pointerup', micRelease);
 if (!SR) note($('voicenote'), t('voicenosupport'));
 
 /* ---------- voice output ---------- */
@@ -296,8 +308,6 @@ function speak(text, lang) {
   u.onstart = () => setMic('speaking'); u.onend = u.onerror = () => setMic('idle'); speechSynthesis.speak(u);
 }
 function stopSpeak() { if (TTS) { speechSynthesis.cancel(); } if (!busy) setMic('idle'); }
-$('sp-play').onclick = () => state.lastText && speak(state.lastText, state.lastLang); $('sp-replay').onclick = $('sp-play').onclick;
-$('sp-stop').onclick = stopSpeak; $('sp-pause').onclick = () => { if (!TTS) return; const b = $('sp-pause'); if (speechSynthesis.paused) { speechSynthesis.resume(); b.textContent = t('pause'); } else if (speechSynthesis.speaking) { speechSynthesis.pause(); b.textContent = '▶ ' + t('resume'); } };
 
 /* ---------- scheme explorer ---------- */
 let spage = 1;
@@ -470,7 +480,7 @@ $('bk_find').onclick = loadMyBookings;
 
 const ABOUT = {
  en: [['What this is', 'A guidance tool that helps you understand welfare schemes and documents. It is not a government website and cannot apply for you or approve anything.'],
-  ['How to use the assistant', ['Tap the big microphone and speak in Tamil, English or Tanglish. Check the recognised text, edit it if needed, then Send.', 'Turn on “Read answers aloud” to hear replies. Tamil voice needs a Tamil voice installed on your device.', 'Prefer typing? Use the text box. It works in every browser.', 'Book a seat at a service centre from the Seat Booking tab, so you do not wait in a long queue.']],
+  ['How to use the assistant', ['Press and hold the big microphone, speak in Tamil, English or Tanglish, then release. Check the recognised text, edit it if needed, then Send.', 'Turn on “Read answers aloud” to hear replies. Tamil voice needs a Tamil voice installed on your device.', 'Prefer typing? Use the text box. It works in every browser.', 'Book a seat at a service centre from the Seat Booking tab, so you do not wait in a long queue.']],
   ['Limits', ['Scheme data is a dated snapshot of the myScheme portal and some records are incomplete. Always confirm on the official source.', 'Results are possible matches, never a guarantee of eligibility or approval.', 'Without an AI key the assistant answers from built-in data only and cannot read your files.']],
   ['Privacy', ['Never share Aadhaar numbers, OTPs, passwords, PINs or bank details. The assistant will not use them.', 'Uploaded files are checked in memory and are not saved. If you choose AI explanation, the file is sent to an external AI service only after you tick the consent box.', 'Your profile stays in your browser. Typed or spoken questions are not stored by this website. Browser speech recognition may send audio to your browser vendor’s speech service.', 'Seat booking stores only the name, mobile, centre, date and time you give, so your seat can be held and found again.']]],
  ta: [['இது என்ன', 'நலத்திட்டங்கள் மற்றும் ஆவணங்களைப் புரிந்துகொள்ள உதவும் வழிகாட்டி கருவி. இது அரசு இணையதளம் அல்ல; உங்களுக்காக விண்ணப்பிக்கவோ ஒப்புதல் தரவோ முடியாது.'],
@@ -478,7 +488,7 @@ const ABOUT = {
   ['வரம்புகள்', ['திட்டத் தரவு myScheme தளத்தின் பழைய பதிவு; சில பதிவுகள் முழுமையற்றவை. அதிகாரப்பூர்வ மூலத்தில் உறுதிப்படுத்தவும்.', 'முடிவுகள் சாத்தியமான பொருத்தங்களே; தகுதி அல்லது ஒப்புதலுக்கு உத்தரவாதம் அல்ல.', 'AI விசை இல்லாமல் உதவியாளர் உள்ளமைந்த தரவிலிருந்து மட்டுமே பதிலளிக்கும்; கோப்புகளைப் படிக்க முடியாது.']],
   ['தனியுரிமை', ['ஆதார் எண், OTP, கடவுச்சொல், PIN, வங்கி விவரங்களைப் பகிர வேண்டாம். உதவியாளர் அவற்றைப் பயன்படுத்தாது.', 'பதிவேற்றிய கோப்புகள் நினைவகத்தில் சரிபார்க்கப்படும்; சேமிக்கப்படாது.', 'உங்கள் விவரம் உங்கள் உலாவியில் மட்டுமே இருக்கும்.', 'இருக்கை முன்பதிவில் நீங்கள் தரும் பெயர், கைபேசி, மையம், தேதி, நேரம் மட்டுமே சேமிக்கப்படும்.']]],
  tanglish: [['Idhu enna', 'Welfare schemes, documents purinjukka help panra guidance tool. Idhu government website illai; ungalukkaga apply panna mudiyadhu.'],
-  ['Assistant eppadi use panradhu', ['Periya mic-a thotti Tamil, English illa Tanglish-la pesunga. Ketka text-a check panni Send pannunga.', 'Pathilai kekka “Read answers aloud” on pannunga.', 'Type panna virumbina text box use pannunga.', 'Long queue-la wait pannaama Seat Booking tab-la seat book pannunga.']],
+  ['Assistant eppadi use panradhu', ['Periya mic-a press panni pudichu Tamil, English illa Tanglish-la pesi, mudinjadhum vidunga. Ketka text-a check panni Send pannunga.', 'Pathilai kekka “Read answers aloud” on pannunga.', 'Type panna virumbina text box use pannunga.', 'Long queue-la wait pannaama Seat Booking tab-la seat book pannunga.']],
   ['Limits', ['Scheme data myScheme portal-oda pazhaiya snapshot. Official source-la confirm pannunga.', 'Results possible matches dhaan, guarantee illai.']],
   ['Privacy', ['Aadhaar number, OTP, password, PIN, bank details share panna vendam.', 'Upload panna files save aagathu.', 'Seat booking-la name, mobile, centre, date, time mattum save aagum.']]]};
 function about() { const rows = ABOUT[state.lang] || ABOUT.en;
