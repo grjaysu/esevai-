@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+# Secrets and local config
+.env
+*.key
+# Runtime data (created automatically)
+*.db
+*.sqlite3
+# Trained model is rebuilt on first run (python ml/train_intent.py) - avoids scikit-learn version mismatch
+ml/intent_model.pkl
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+C1DG-2/citizen-gateway/data/translations_cache.json
